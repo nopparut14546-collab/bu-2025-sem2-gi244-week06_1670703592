@@ -8,7 +8,7 @@ public class PlayerControllerExam03 : MonoBehaviour
     public GameObject projectilePrefab;
 
     public bool enableAutoFireMode;
-    public float autoFireInterval = 0.1f;
+    public float autoFireInterval = 1f;
 
     private float horizontalInput;
     private InputAction moveAction;
@@ -18,6 +18,19 @@ public class PlayerControllerExam03 : MonoBehaviour
     {
         moveAction = InputSystem.actions.FindAction("Move");
         shootAction = InputSystem.actions.FindAction("Shoot");
+    }
+
+    void Start()
+    {
+        if (enableAutoFireMode == true)
+        {
+            InvokeRepeating("AutoFire", 0f, autoFireInterval);
+        }
+    }
+
+    void AutoFire()
+    {
+        Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
     }
 
     // Update is called once per frame
@@ -33,11 +46,6 @@ public class PlayerControllerExam03 : MonoBehaviour
         if (transform.position.x > xRange)
         {
             transform.position = new Vector3(xRange, transform.position.y, transform.position.z);
-        }
-
-        if (shootAction.triggered)
-        {
-            Instantiate(projectilePrefab, transform.position, transform.rotation);
         }
     }
 }
